@@ -1,1 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fahz Dev | Fullstack Developer</title>
+<meta name="description" content="Portofolio Fahz Dev, Fullstack Developer dengan 4 tahun pengalaman membangun aplikasi web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e10600;--red-dark:#9c0300;--black:#000;--white:#fff;--soft:#f3f3f3;--line:#2a2a2a;--muted:#a8a8a8;
+--display:"Unbounded","Arial Black",Impact,sans-serif;--body:"Manrope","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);background:var(--black);color:var(--white);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:110px 0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.5vw,48px);line-height:1.1;letter-spacing:-.02em;margin-bottom:44px;max-width:16ch}
+.light{background:var(--white);color:var(--black)}
+.light h2{color:var(--black)}
 
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--red)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:var(--display);font-weight:900;font-size:18px;text-decoration:none}
+.logo b{color:var(--red)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
+nav ul a{text-decoration:none;color:#ddd;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+nav ul a:hover{color:#fff;border-color:var(--red)}
+
+/* hero */
+.hero{padding:70px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end}
+.hero-text{padding-bottom:80px}
+.name{font-family:var(--display);font-weight:900;font-size:clamp(64px,12vw,150px);line-height:.88;letter-spacing:-.045em;text-transform:uppercase;color:transparent;-webkit-text-stroke:2px var(--white);margin-bottom:34px}
+.name span{display:block}
+.name span+span{color:var(--red);-webkit-text-stroke:0}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(18px,2.2vw,26px);line-height:1.35;max-width:24ch;margin-bottom:20px}
+.hero p{color:var(--muted);max-width:46ch;margin-bottom:34px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;padding:15px 30px;font-weight:700;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:#fff;color:var(--red);border-color:#fff}
+.btn.ghost{background:transparent;border-color:#fff}
+.btn.ghost:hover{background:#fff;color:#000}
+.photo{position:relative;align-self:end;background:var(--red);aspect-ratio:4/5;max-width:440px;width:100%;justify-self:end;display:flex;align-items:center;justify-content:center}
+.photo::before{content:"";position:absolute;inset:-16px 16px 16px -16px;border:2px solid #fff;z-index:0}
+.photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:grayscale(.15) contrast(1.05)}
+.photo .badge{position:absolute;z-index:2;left:-22px;bottom:34px;background:#fff;color:#000;padding:12px 18px;font-family:var(--display);font-weight:800;font-size:13px;line-height:1.3}
+.photo .badge strong{display:block;font-size:30px;color:var(--red)}
+.hero-text>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-text>:nth-child(2){animation-delay:.12s}.hero-text>:nth-child(3){animation-delay:.24s}.hero-text>:nth-child(4){animation-delay:.36s}
+.photo{animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start}
+.about p{margin-bottom:18px;max-width:58ch}
+.facts{display:grid;gap:0;border-top:3px solid var(--black)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid #cfcfcf}
+.facts dt{color:#555}
+.facts dd{font-weight:700;text-align:right}
+.facts .big{color:var(--red)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.skill{border:2px solid var(--line);padding:30px;transition:border-color .2s}
+.skill:hover{border-color:var(--red)}
+.skill h3{font-family:var(--display);font-size:18px;font-weight:800;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.chips li{padding:7px 14px;background:#fff;color:#000;font-weight:700;font-size:14px}
+
+/* timeline */
+.timeline{list-style:none;border-left:4px solid var(--black);margin-left:8px}
+.timeline li{position:relative;padding:0 0 44px 36px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-14px;top:6px;width:24px;height:24px;background:var(--red);border:4px solid #fff;outline:3px solid #000}
+.timeline time{font-family:var(--display);font-weight:800;color:var(--red);font-size:15px}
+.timeline h3{font-size:21px;margin:4px 0 8px}
+.timeline p{color:#444;max-width:60ch}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;color:#000;display:flex;flex-direction:column;border-bottom:8px solid var(--red)}
+.card .thumb{height:170px;background:var(--black);position:relative;overflow:hidden;border-bottom:2px solid #000}
+.card .thumb::before,.card .thumb::after{content:"";position:absolute;background:var(--red)}
+.card:nth-child(1) .thumb::before{left:20px;top:24px;width:60%;height:14px}
+.card:nth-child(1) .thumb::after{left:20px;top:56px;width:40%;height:80px;background:#fff}
+.card:nth-child(2) .thumb::before{left:20px;bottom:0;width:36px;height:70%}
+.card:nth-child(2) .thumb::after{left:76px;bottom:0;width:36px;height:45%;background:#fff;box-shadow:56px 0 0 var(--red),112px 0 0 #fff}
+.card:nth-child(3) .thumb::before{right:24px;top:24px;width:90px;height:90px;border-radius:50%}
+.card:nth-child(3) .thumb::after{left:20px;bottom:24px;width:70%;height:12px;background:#fff}
+.card .body{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-family:var(--display);font-size:17px;font-weight:800;line-height:1.3}
+.card p{color:#444;font-size:15px;flex:1}
+.card .stack{font-size:13px;font-weight:700;color:var(--red-dark)}
+.card a{font-weight:700;text-decoration:none;border-bottom:2px solid #000;align-self:flex-start}
+.card a:hover{color:var(--red);border-color:var(--red)}
+
+/* contact */
+.contact{background:var(--red);color:#fff}
+.contact h2{max-width:20ch}
+.contact p{max-width:48ch;margin-bottom:34px;font-size:19px}
+.contact .btn{background:#000;border-color:#000}
+.contact .btn:hover{background:#fff;color:#000;border-color:#fff}
+.contact .btn.ghost{background:transparent;border-color:#fff}
+.contact .btn.ghost:hover{background:#fff;color:var(--red)}
+footer{padding:26px 0;border-top:2px solid var(--red);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:900px){
+ section{padding:80px 0}
+ .hero .wrap,.about{grid-template-columns:1fr}
+ .hero-text{padding-bottom:20px}
+ .photo{justify-self:center;margin:0 16px 0 16px;max-width:380px}
+ .skills,.projects{grid-template-columns:1fr}
+ nav ul{gap:16px;font-size:14px}
+ nav ul li:nth-child(n+4){display:none}
+}
+@media(max-width:480px){nav ul li:nth-child(n+3){display:none}.name{-webkit-text-stroke-width:1.5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigasi utama">
+ <div class="wrap">
+  <a class="logo" href="#atas">Fahz<b>.</b>Dev</a>
+  <ul>
+   <li><a href="#tentang">Tentang</a></li>
+   <li><a href="#keahlian">Keahlian</a></li>
+   <li><a href="#pengalaman">Perjalanan</a></li>
+   <li><a href="#proyek">Proyek</a></li>
+   <li><a href="#kontak">Kontak</a></li>
+  </ul>
+ </div>
+</nav>
+
+<header class="hero" id="atas">
+ <div class="wrap">
+  <div class="hero-text">
+   <div class="name" aria-label="Fahz Dev"><span>Fahz</span><span>Dev</span></div>
+   <h1>Fullstack Developer dengan 4 tahun pengalaman.</h1>
+   <p>Saya membangun aplikasi web dari tampilan yang rapi di browser sampai API dan database yang berjalan stabil di server.</p>
+   <div class="btns">
+    <a class="btn" href="#proyek">Lihat proyek saya</a>
+    <a class="btn ghost" href="#kontak">Hubungi saya</a>
+   </div>
+  </div>
+  <div class="photo">
+   <img src="https://files.catbox.moe/7kgbz7.jpg" alt="Foto Fahz Dev, Fullstack Developer" width="440" height="550" onerror="this.style.display='none'">
+   <div class="badge"><strong>4 tahun</strong>pengalaman web</div>
+  </div>
+ </div>
+</header>
+
+<section class="light" id="tentang">
+ <div class="wrap">
+  <h2>Membangun web yang cepat, rapi, dan mudah dirawat.</h2>
+  <div class="about">
+   <div>
+    <p>Halo, saya Fahz. Selama 4 tahun saya belajar dan bekerja sebagai Fullstack Developer, mulai dari HTML dan CSS dasar sampai merancang sistem lengkap dengan login, database, dan deployment.</p>
+    <p>Saya suka mengerjakan satu produk dari awal sampai selesai: menerjemahkan kebutuhan menjadi fitur, menulis kode yang bersih, lalu memastikan aplikasinya nyaman dipakai di ponsel maupun komputer.</p>
+   </div>
+   <dl class="facts">
+    <div><dt>Peran</dt><dd>Fullstack Developer</dd></div>
+    <div><dt>Pengalaman</dt><dd class="big">4 tahun</dd></div>
+    <div><dt>Fokus</dt><dd>Web app dan REST API</dd></div>
+    <div><dt>Status</dt><dd>Terbuka untuk proyek baru</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section id="keahlian">
+ <div class="wrap">
+  <h2>Teknologi yang saya pakai sehari-hari.</h2>
+  <div class="skills">
+   <div class="skill">
+    <h3>Frontend</h3>
+    <ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Tailwind CSS</li></ul>
+   </div>
+   <div class="skill">
+    <h3>Backend</h3>
+    <ul class="chips"><li>Node.js</li><li>Express</li><li>PHP</li><li>Laravel</li><li>REST API</li><li>JWT Auth</li></ul>
+   </div>
+   <div class="skill">
+    <h3>Database dan Tools</h3>
+    <ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Git</li><li>Docker</li><li>Linux VPS</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="light" id="pengalaman">
+ <div class="wrap">
+  <h2>Empat tahun belajar dan membangun.</h2>
+  <ol class="timeline">
+   <li><time>Tahun 1</time><h3>Dasar web</h3><p>Belajar HTML, CSS, dan JavaScript, lalu membuat situs statis dan landing page pertama.</p></li>
+   <li><time>Tahun 2</time><h3>Frontend modern</h3><p>Mendalami React dan membangun antarmuka responsif untuk proyek freelance.</p></li>
+   <li><time>Tahun 3</time><h3>Backend dan database</h3><p>Membuat REST API dengan Node.js dan PHP, merancang database, dan menambahkan sistem login.</p></li>
+   <li><time>Tahun 4</time><h3>Fullstack end-to-end</h3><p>Mengerjakan aplikasi dari desain, kode, sampai deploy dan pemeliharaan di server sendiri.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section id="proyek">
+ <div class="wrap">
+  <h2>Proyek pilihan.</h2>
+  <div class="projects">
+   <article class="card">
+    <div class="thumb" aria-hidden="true"></div>
+    <div class="body">
+     <h3>Toko Online Fullstack</h3>
+     <p>Katalog produk, keranjang, pembayaran, dan panel admin untuk mengelola pesanan.</p>
+     <span class="stack">React, Node.js, PostgreSQL</span>
+     <a href="#kontak">Minta demo</a>
+    </div>
+   </article>
+   <article class="card">
+    <div class="thumb" aria-hidden="true"></div>
+    <div class="body">
+     <h3>Dashboard Analitik</h3>
+     <p>Grafik penjualan dan laporan harian dengan filter tanggal dan ekspor data.</p>
+     <span class="stack">Next.js, Express, MySQL</span>
+     <a href="#kontak">Minta demo</a>
+    </div>
+   </article>
+   <article class="card">
+    <div class="thumb" aria-hidden="true"></div>
+    <div class="body">
+     <h3>Aplikasi Reservasi</h3>
+     <p>Pemesanan jadwal online dengan pengingat otomatis dan manajemen pelanggan.</p>
+     <span class="stack">Laravel, MySQL, Tailwind</span>
+     <a href="#kontak">Minta demo</a>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="kontak">
+ <div class="wrap">
+  <h2>Punya ide? Mari kita bangun.</h2>
+  <p>Kirim kabar tentang proyek Anda. Saya biasanya membalas dalam satu hari kerja.</p>
+  <div class="btns">
+   <a class="btn" href="mailto:fahz@example.com">Kirim email</a>
+   <a class="btn ghost" href="https://wa.me/6200000000000">WhatsApp</a>
+   <a class="btn ghost" href="https://github.com/">GitHub</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span>&copy; <span id="y">2026</span> Fahz Dev</span>
+  <span>Fullstack Developer</span>
+ </div>
+</footer>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
